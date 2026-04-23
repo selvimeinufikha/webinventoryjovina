@@ -12,10 +12,9 @@
             margin: 0;
             font-family: 'Segoe UI', sans-serif;
             background: #f5f6fa;
-            padding-left: 220px; /* lebar sidebar */
+            padding-left: 220px;
         }
 
-        /* ================= SIDEBAR ================= */
         .sidebar {
             position: fixed;
             top: 0;
@@ -24,6 +23,7 @@
             height: 100vh;
             background: #3b2a1a;
             color: #fff;
+            overflow-y: auto;
         }
 
         .sidebar .brand {
@@ -68,7 +68,6 @@
             color: #000;
         }
 
-        /* ================= CONTENT ================= */
         .content {
             padding: 0;
         }
@@ -84,7 +83,6 @@
             padding: 24px;
         }
 
-        /* ================= KOMPONEN ================= */
         .alert-welcome {
             background: #DE7A62;
             color: #fff;
@@ -141,7 +139,6 @@
 </head>
 <body>
 
-<!-- ========== SIDEBAR ========== -->
 <div class="sidebar">
     <div class="brand">JOVINA</div>
 
@@ -181,6 +178,10 @@
         <i class="fa fa-warehouse"></i> Gudang
     </a>
 
+    <a href="{{ route('transaksi.index') }}" class="{{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
+        <i class="fa fa-cart-shopping"></i> Transaksi
+    </a>
+
     <a href="{{ route('logout') }}"
        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
         <i class="fa fa-right-from-bracket"></i> Keluar
@@ -191,7 +192,6 @@
     </form>
 </div>
 
-<!-- ========== CONTENT KANAN ========== -->
 <div class="content">
     @yield('content')
 </div>
@@ -202,4 +202,3 @@
 
 </body>
 </html>
-

@@ -9,6 +9,8 @@ use App\Http\Controllers\StokKeluarController;
 use App\Http\Controllers\ReturController;
 use App\Http\Controllers\MutasiController;
 use App\Http\Controllers\GudangController;
+use App\Http\Controllers\TransaksiController;
+use App\Http\Controllers\PembayaranController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,6 +30,15 @@ Route::get('/forgot-password', [AuthController::class, 'forgotPasswordForm'])
     ->name('forgot.password');
 Route::post('/forgot-password', [AuthController::class, 'updatePassword'])
     ->name('forgot.password.update');
+
+/*
+|--------------------------------------------------------------------------
+| MIDTRANS WEBHOOK
+|--------------------------------------------------------------------------
+| Harus di luar middleware login/admin
+*/
+Route::post('/midtrans/notification', [PembayaranController::class, 'notificationHandler'])
+    ->name('midtrans.notification');
 
 /*
 |--------------------------------------------------------------------------
@@ -112,6 +123,22 @@ Route::middleware('checkAdmin')->group(function () {
     Route::get('/gudang/penjualan', [GudangController::class, 'barangPenjualan'])->name('gudang.penjualan');
     Route::get('/gudang/rusak', [GudangController::class, 'barangRusak'])->name('gudang.rusak');
     Route::get('/gudang/retur', [GudangController::class, 'barangRetur'])->name('gudang.retur');
+
+        // ================= TRANSAKSI =================
+    Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
+    Route::get('/transaksi/create', [TransaksiController::class, 'create'])->name('transaksi.create');
+    Route::post('/transaksi/store', [TransaksiController::class, 'store'])->name('transaksi.store');
+    Route::get('/transaksi/{id}', [TransaksiController::class, 'show'])->name('transaksi.show');
+    Route::get('/transaksi/{id}/edit', [TransaksiController::class, 'edit'])->name('transaksi.edit');
+    Route::put('/transaksi/{id}', [TransaksiController::class, 'update'])->name('transaksi.update');
+    Route::delete('/transaksi/{id}', [TransaksiController::class, 'destroy'])->name('transaksi.destroy');
+
+    // ================= PEMBAYARAN =================
+    Route::resource('transaksi', TransaksiController::class);
+    Route::post('/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
+    Route::get('/pembayaran/{id}', [PembayaranController::class, 'show'])->name('pembayaran.show');
+    Route::get('/pembayaran/{id}/status', [PembayaranController::class, 'cekStatus'])->name('pembayaran.status');
+    Route::patch('/pembayaran/{id}/batalkan', [PembayaranController::class, 'batalkan'])->name('pembayaran.batalkan');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

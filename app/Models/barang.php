@@ -20,7 +20,11 @@ class Barang extends Model
 
     public function gudang()
     {
-        return $this->belongsTo(Gudang::class);
+        return $this->belongsTo(Gudang::class, 'gudang_id');
+    }
+
+    public function transaksiItems()
+    {
+        return $this->hasMany(TransaksiItem::class, 'barang_id');
     }
 }
-

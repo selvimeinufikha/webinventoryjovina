@@ -5,16 +5,14 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\StokMasukController;
+use App\Http\Controllers\StokMasukApiController;
 use App\Http\Controllers\StokKeluarController;
 use App\Http\Controllers\ReturController;
 use App\Http\Controllers\MutasiController;
 use App\Http\Controllers\GudangController;
 
-/*
-|--------------------------------------------------------------------------
-| PUBLIC (BELUM LOGIN)
-|--------------------------------------------------------------------------
-*/
+//PUBLIC (BELUM LOGIN)
+
 
 Route::get('/', [AuthController::class, 'landing'])->name('landing');
 
@@ -29,11 +27,8 @@ Route::get('/forgot-password', [AuthController::class, 'forgotPasswordForm'])
 Route::post('/forgot-password', [AuthController::class, 'updatePassword'])
     ->name('forgot.password.update');
 
-/*
-|--------------------------------------------------------------------------
-| AUTHENTICATED (SUDAH LOGIN)
-|--------------------------------------------------------------------------
-*/
+// AUTHENTICATED (SUDAH LOGIN)
+
 Route::middleware('checkAdmin')->group(function () {
 
     // ================= DASHBOARD =================
@@ -100,7 +95,6 @@ Route::middleware('checkAdmin')->group(function () {
     Route::post('/mutasi/import/excel', [MutasiController::class, 'importExcel'])->name('mutasi.import.excel');
     Route::post('/mutasi/import/pdf', [MutasiController::class, 'importPdf'])->name('mutasi.import.pdf');
 
-    
     // ================= GUDANG =================
     Route::get('/gudang', [GudangController::class, 'index'])->name('gudang');
 
@@ -114,4 +108,14 @@ Route::middleware('checkAdmin')->group(function () {
     Route::get('/gudang/retur', [GudangController::class, 'barangRetur'])->name('gudang.retur');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});
+
+//API Stok Masuk
+
+Route::prefix('api')->group(function () {
+    Route::get('stok-masuk', [StokMasukApiController::class, 'index']);
+    Route::get('stok-masuk/{id}', [StokMasukApiController::class, 'show']);
+    Route::post('stok-masuk', [StokMasukApiController::class, 'store']);
+    Route::put('stok-masuk/{id}', [StokMasukApiController::class, 'update']);
+    Route::delete('stok-masuk/{id}', [StokMasukApiController::class, 'destroy']);
 });
